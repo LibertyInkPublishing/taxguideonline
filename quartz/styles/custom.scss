@@ -622,3 +622,40 @@ html:has(body[data-slug="order-forms"]) {
   body[data-slug="updates/index"] li.section-li > .section > .meta { order: 2; margin: 0; }
   body[data-slug="updates/index"] li.section-li > .section > .tags { display: none; }
 }
+
+// Order forms page on phones: PDF pages drawn at the full width of the preview box
+// (quartz/static/of-preview.js replaces the iframes below 800px wide)
+body[data-slug="order-forms"] .of-pages {
+  width: 100%;
+  height: 460px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #e9e5e1;
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  margin: 0.75rem 0 1rem;
+  box-sizing: border-box;
+}
+body[data-slug="order-forms"] .of-pages canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  margin: 0 0 6px;
+}
+body[data-slug="order-forms"] .of-pages canvas:last-child { margin-bottom: 0; }
+body[data-slug="order-forms"] .of-pages[data-state="loading"]:empty::before {
+  content: "Loading preview…";
+  display: block;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--gray);
+}
+body[data-slug="order-forms"] .of-pages-msg {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--gray);
+}
+@media (max-width: 800px) {
+  body[data-slug="order-forms"] .of-card { padding: 1rem; }
+}
